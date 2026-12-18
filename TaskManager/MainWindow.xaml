@@ -56,9 +56,12 @@
             <!-- список задач -->
             <ListBox Grid.Column="1" ItemsSource="{Binding Tasks}" SelectedItem="{Binding SelectedTask}"
                      HorizontalContentAlignment="Stretch">
-                <ListBox.InputBindings>
-                    <MouseBinding Gesture="LeftDoubleClick" Command="{Binding EditCommand}"/>
-                </ListBox.InputBindings>
+                <ListBox.ItemContainerStyle>
+                    <Style TargetType="ListBoxItem">
+                        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                        <EventSetter Event="MouseDoubleClick" Handler="TaskItem_MouseDoubleClick"/>
+                    </Style>
+                </ListBox.ItemContainerStyle>
                 <ListBox.ItemTemplate>
                     <DataTemplate>
                         <StackPanel Orientation="Horizontal" Margin="3">
@@ -80,6 +83,7 @@
             <StackPanel Orientation="Horizontal">
                 <Button Content="Удалить выбранную" Command="{Binding DeleteCommand}" Padding="12,5"/>
                 <Button Content="Отметить выполненной" Command="{Binding ToggleDoneCommand}" Padding="12,5" Margin="8,0,0,0"/>
+                <Button Content="Редактировать" Command="{Binding EditCommand}" Padding="12,5" Margin="8,0,0,0"/>
                 <Button Content="Очистить всё" Command="{Binding ClearAllCommand}" Padding="12,5" Margin="8,0,0,0"/>
                 <Button Content="Экспорт в JSON" Command="{Binding ExportCommand}" Padding="12,5" Margin="8,0,0,0"/>
                 <Button Content="Импорт из JSON" Command="{Binding ImportCommand}" Padding="12,5" Margin="8,0,0,0"/>
