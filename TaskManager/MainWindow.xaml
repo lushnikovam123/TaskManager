@@ -1,0 +1,90 @@
+﻿<Window x:Class="TaskManager.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Менеджер задач" Height="600" Width="900"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Менеджер задач" FontSize="22" FontWeight="Bold" Margin="0,0,0,10"/>
+
+        <!-- строка добавления -->
+        <Grid Grid.Row="1" Margin="0,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="120"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="110"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <TextBox Grid.Column="0" Text="{Binding NewTitle, UpdateSourceTrigger=PropertyChanged}"
+                     Padding="4" VerticalContentAlignment="Center"/>
+            <TextBlock Grid.Column="1" Text="Категория:" VerticalAlignment="Center" Margin="10,0,5,0"/>
+            <ComboBox Grid.Column="2" ItemsSource="{Binding Categories}" SelectedItem="{Binding NewCategory}"/>
+            <TextBlock Grid.Column="3" Text="Приоритет:" VerticalAlignment="Center" Margin="10,0,5,0"/>
+            <ComboBox Grid.Column="4" ItemsSource="{Binding Priorities}" SelectedItem="{Binding NewPriority}"/>
+            <Button Grid.Column="5" Content="Добавить" Command="{Binding AddCommand}" Padding="15,5" Margin="10,0,0,0"/>
+        </Grid>
+
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="190"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- фильтры слева -->
+            <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                <TextBlock Text="Фильтры" FontWeight="Bold" FontSize="14"/>
+                <TextBlock Text="Категория:" Margin="0,8,0,3"/>
+                <CheckBox Content="Работа" IsChecked="{Binding FilterWork}"/>
+                <CheckBox Content="Личное" IsChecked="{Binding FilterPersonal}"/>
+                <CheckBox Content="Учёба" IsChecked="{Binding FilterStudy}"/>
+                <TextBlock Text="Приоритет:" Margin="0,8,0,3"/>
+                <CheckBox Content="Высокий" IsChecked="{Binding FilterHigh}"/>
+                <CheckBox Content="Средний" IsChecked="{Binding FilterMedium}"/>
+                <CheckBox Content="Низкий" IsChecked="{Binding FilterLow}"/>
+                <TextBlock Text="Поиск:" Margin="0,8,0,3"/>
+                <TextBox Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" Padding="4"/>
+            </StackPanel>
+
+            <!-- список задач -->
+            <ListBox Grid.Column="1" ItemsSource="{Binding Tasks}" SelectedItem="{Binding SelectedTask}"
+                     HorizontalContentAlignment="Stretch">
+                <ListBox.InputBindings>
+                    <MouseBinding Gesture="LeftDoubleClick" Command="{Binding EditCommand}"/>
+                </ListBox.InputBindings>
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Orientation="Horizontal" Margin="3">
+                            <CheckBox IsChecked="{Binding IsDone}" VerticalAlignment="Center"/>
+                            <StackPanel Margin="8,0,0,0">
+                                <TextBlock Text="{Binding Title}" FontWeight="Bold"/>
+                                <TextBlock Text="{Binding CategoryPriority}" Foreground="Gray" FontSize="11"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </Grid>
+
+        <!-- низ: статистика и кнопки -->
+        <StackPanel Grid.Row="3" Margin="0,10,0,0">
+            <TextBlock Text="{Binding StatsText}"/>
+            <ProgressBar Value="{Binding ProgressPercent, Mode=OneWay}" Height="8" Margin="0,4,0,8"/>
+            <StackPanel Orientation="Horizontal">
+                <Button Content="Удалить выбранную" Command="{Binding DeleteCommand}" Padding="12,5"/>
+                <Button Content="Отметить выполненной" Command="{Binding ToggleDoneCommand}" Padding="12,5" Margin="8,0,0,0"/>
+                <Button Content="Очистить всё" Command="{Binding ClearAllCommand}" Padding="12,5" Margin="8,0,0,0"/>
+                <Button Content="Экспорт в JSON" Command="{Binding ExportCommand}" Padding="12,5" Margin="8,0,0,0"/>
+                <Button Content="Импорт из JSON" Command="{Binding ImportCommand}" Padding="12,5" Margin="8,0,0,0"/>
+            </StackPanel>
+            <TextBlock Text="двойной клик по задаче — редактирование" Foreground="Gray" FontSize="11" Margin="0,5,0,0"/>
+        </StackPanel>
+    </Grid>
+</Window>
